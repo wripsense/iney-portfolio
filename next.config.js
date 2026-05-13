@@ -1,10 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',   // static export → Cloudflare Pages / GitHub Pages
+  output: 'export',
   trailingSlash: true,
   images: {
-    unoptimized: true, // required for static export
+    unoptimized: true,
   },
+  // Cloudflare Pages optimization
+  distDir: 'out',
+  poweredByHeader: false,
+  compress: true,
+  productionBrowserSourceMaps: false,
+  reactStrictMode: true,
+  swcMinify: true,
 };
 
 module.exports = nextConfig;
